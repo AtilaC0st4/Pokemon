@@ -1,17 +1,41 @@
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 
 export default function App() {
 
-  
+   const [pokemon, setPokemon] = useState(null);
+
+  useEffect(() => {
+
+    const buscarPokemon = async () => {
+      const resposta = await fetch(
+        'https://pokeapi.co/api/v2/pokemon/gengar'
+      );
+
+      const dados = await resposta.json();
+      setPokemon(dados);
+
+    };
+    buscarPokemon();
+  }, []);
+
 
   return (
 
     <View style={styles.container}>
-
       <Text style={styles.titulo}> Pokemon </Text>
 
+      {pokemon && (
+        <View style={styles.card}>
+          <Image source={{ uri: pokemon.sprites.front_default }} style={styles.imagem}/>
+          <Text style={styles.nome}> {pokemon.name.toUpperCase()} </Text>
+          <Text>ID: {pokemon.id}</Text>
+          <Text> Altura: {pokemon.height / 10} m</Text>
+          <Text>Peso: {pokemon.weight / 10} kg </Text>
+          <Text> Experiência: {pokemon.base_experience}</Text>
+        </View>
+      )}
     </View>
 
   );
